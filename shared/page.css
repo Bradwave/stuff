@@ -1,0 +1,221 @@
+/* Pages to scroll: the landing page, the small tools, questions and tests */
+
+body.page {
+    display: block;
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+    font-size: 15px;
+}
+
+.page .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--bg);
+}
+
+.page main {
+    max-width: 58rem;
+    margin: 0 auto;
+    padding: 1.6rem 1.1rem 4rem;
+}
+
+.page main.narrow {
+    max-width: 44rem;
+}
+
+.lead {
+    margin: 0;
+    font-size: 1.05rem;
+    color: var(--muted);
+}
+
+.page main > h2 {
+    margin: 2.2rem 0 0.8rem;
+    font-size: 1.15rem;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: 0.65rem;
+}
+
+.card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-content: start;
+    gap: 0.2rem 0.7rem;
+    padding: 0.9rem 1rem 1rem;
+    border: 1px solid var(--border);
+}
+
+.card .ic {
+    width: 20px;
+    height: 20px;
+    color: var(--accent);
+}
+
+.card b {
+    color: var(--ink);
+}
+
+.card span {
+    grid-column: 2;
+    font-size: 0.88rem;
+    color: var(--muted);
+}
+
+.card:hover {
+    border-color: var(--accent);
+}
+
+.card:hover b {
+    color: var(--accent);
+}
+
+/* A row of actions; .main is the one to press first */
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.page .btn {
+    flex: none;
+    min-height: 2.1rem;
+    padding: 0 0.9rem;
+}
+
+.page .btn .ic {
+    width: 15px;
+    height: 15px;
+}
+
+.page .btn.main {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+.page .btn.main:hover {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--bg);
+}
+
+.field {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font: 0.75rem/1.4 var(--mono);
+    white-space: nowrap;
+    color: var(--muted);
+}
+
+.field input[type="number"] {
+    width: 3.6rem;
+    height: 2.1rem;
+    text-align: center;
+}
+
+.field:has([type="checkbox"]) {
+    min-height: 2.1rem;
+    cursor: pointer;
+}
+
+/* Bars: one for each value, with the expected frequency as a red line */
+.bars {
+    display: grid;
+    gap: 2px;
+    font: 0.75rem/1.4 var(--mono);
+}
+
+.bar {
+    display: grid;
+    grid-template-columns: 2.6rem minmax(0, 1fr) 3.6rem;
+    gap: 0.6rem;
+    align-items: center;
+    min-height: 1.3rem;
+    color: var(--muted);
+}
+
+.bar > :first-child,
+.bar > :last-child {
+    text-align: right;
+}
+
+.bar > :last-child {
+    color: var(--ink);
+}
+
+.bar i {
+    position: relative;
+    height: 0.75rem;
+}
+
+.bar i::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: calc(var(--part, 0) * 100%);
+    background: var(--accent);
+}
+
+.bar i[style*="--expected"]::after {
+    content: "";
+    position: absolute;
+    inset: -4px auto -4px calc(var(--expected) * 100%);
+    border-left: 2px solid var(--second);
+}
+
+.section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.9rem;
+    margin: 2.4rem 0 0.8rem;
+}
+
+.section-head h2 {
+    flex: 1;
+    font-size: 1.15rem;
+}
+
+/* Asks before something is lost */
+dialog {
+    max-width: min(26rem, calc(100vw - 2rem));
+    padding: 1.2rem 1.3rem;
+    border: 1px solid var(--ink);
+    background: var(--bg);
+    color: var(--text);
+}
+
+dialog::backdrop {
+    background: color-mix(in srgb, var(--bg) 70%, transparent);
+}
+
+dialog p {
+    margin: 0 0 1.1rem;
+}
+
+dialog .actions {
+    justify-content: flex-end;
+}
+
+@media (max-width: 640px) {
+    .page main {
+        padding: 1.1rem 0.8rem 3rem;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+        gap: 0.4rem;
+    }
+
+    .page .btn {
+        min-height: 2.6rem;
+    }
+}
