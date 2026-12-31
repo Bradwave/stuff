@@ -3,7 +3,8 @@ const MOST = 250; // molecules
 const canvas = $('water');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
 const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(45, 1, 1, 10000);
-camera.position.set(190, 150, 530);
+camera.position.set(190, 150, 530).multiplyScalar(world.box / 280);
+let seen = world.box; // the side of the box the camera is placed for
 const orbit = new THREE.OrbitControls(camera, canvas);
 orbit.enableDamping = true;
 orbit.dampingFactor = 0.05;
@@ -37,9 +38,11 @@ onTheme = () => { before(); colours(); draw(); };
 new ResizeObserver(() => requestAnimationFrame(() => {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w || !h) return;
-    renderer.setPixelRatio(devicePixelRatio || 1);
+    renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
+    // On an upright screen the box has to fit in the width
+    camera.fov = 2 * Math.atan(Math.tan(Math.PI / 8) / Math.min(1, w / h)) * 180 / Math.PI;
     camera.updateProjectionMatrix();
 })).observe(canvas);
 
@@ -60,6 +63,8 @@ function rod(from, to) {
 function draw() {
     const { n, box } = world;
     edges.scale.set(box, box, box);
+    camera.position.sub(orbit.target).multiplyScalar(box / seen).add(orbit.target);
+    seen = box;
     balls[0].count = n;
     balls[1].count = 2 * n;
     place.identity();

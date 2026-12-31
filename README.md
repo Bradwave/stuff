@@ -6,7 +6,7 @@ Plain HTML, CSS and JavaScript, nothing to build: open it with any local server.
 
 | Folder | What is in it |
 | --- | --- |
-| `shared/` | the look (`style.css`, `page.css`), theme, icons and top strip (`ui.js`), sliders, plots and clock of the simulations (`sim.js`) |
+| `shared/` | the look (`style.css`, `page.css`), theme, icons and top strip (`ui.js`), sliders, plots and clock of the simulations (`sim.js`), phones, fingers, full screen and loading (`view.js`, `view.css`: the same files are in fourier-tools, motus and drawingfourier) |
 | `docs/` | one page for each thing |
 
 In `docs/`:

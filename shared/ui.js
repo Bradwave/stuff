@@ -65,6 +65,15 @@ const ICONS = {
     amp: '<path d="M12 2.500V21.500M7.5 7L12 2.500L16.5 7M7.5 17L12 21.500L16.5 17"/>',
     size: '<path d="M4 4H20V20H4ZM14 14H20M14 14V20"/>',
     panel: '<path d="M3 4H21V20H3Z"/><path class="pane" d="M3 4H9.5V20H3Z"/>',
+    full: '<path d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15"/>',
+    unfull: '<path d="M9 4V9H4M20 9H15V4M15 20V15H20M4 15H9V20"/>',
+    ice: '<path d="M12 2.500V21.500M3.800 7.250L20.200 16.750M20.200 7.250L3.800 16.750M9 4L12 6.500L15 4M9 20L12 17.500L15 20"/>',
+    drop: '<path d="M12 3L17.500 11.500A6.500 6.500 0 1 1 6.500 11.500Z"/>',
+    drops: '<path d="M8.500 3L12.500 9.500A4.700 4.700 0 1 1 4.500 9.500ZM17.500 12L20 16A3 3 0 1 1 15 16Z"/>',
+    gas: '<circle cx="5" cy="7" r="2"/><circle cx="18" cy="5" r="2"/><circle cx="12" cy="13" r="2"/><circle cx="4.500" cy="19" r="2"/><circle cx="20" cy="18" r="2"/>',
+    solid: '<path d="M3 3H9V9H3ZM15 3H21V9H15ZM9 9H15V15H9ZM3 15H9V21H3ZM15 15H21V21H15Z"/>',
+    critical: '<circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="2" fill="currentColor"/>',
+    omega: '<path d="M4 20H9V17A7.500 7.500 0 1 1 15 17V20H20"/>',
     close: '<path d="M5 5L19 19M19 5L5 19"/>',
     play: '<path d="M7 4L19 12L7 20Z"/>',
     copy: '<path d="M8 8H20V20H8Z"/><path d="M4 15V4H15"/>',
@@ -176,14 +185,39 @@ function copy(text, button) {
         }, 250);
     };
     if (label.showPopover) {
+        // With a finger a label only comes up when it is asked for, by keeping the button pressed: a tap shows nothing
+        let touched = false, asking = 0, x = 0, y = 0, shown = false;
         document.addEventListener('pointerover', e => {
+            if (e.pointerType === 'touch') return;
             const target = e.target.closest?.('[title]') || (of?.contains(e.target) ? of : null);
-            if (target === of) return;
-            show(target);
-            if (e.pointerType === 'touch') setTimeout(hide, 1500);
+            if (target !== of) show(target);
         });
-        document.addEventListener('pointerdown', e => { if (e.pointerType !== 'touch') hide(); });
-        document.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) show(e.target.closest('[title]')); });
+        document.addEventListener('pointerdown', e => {
+            hide();
+            clearTimeout(asking);
+            shown = false;
+            touched = e.pointerType === 'touch';
+            const target = e.target.closest?.('[title]:not([data-key], a)');
+            if (!touched || !target) return;
+            [x, y] = [e.clientX, e.clientY];
+            asking = setTimeout(() => { shown = true; show(target); }, 300);
+        });
+        document.addEventListener('pointermove', e => { if (Math.hypot(e.clientX - x, e.clientY - y) > 8) clearTimeout(asking); });
+        for (const type of ['pointerup', 'pointercancel']) {
+            document.addEventListener(type, () => {
+                clearTimeout(asking);
+                if (shown) setTimeout(hide, 1200);
+            });
+        }
+        // It was a question, not a press
+        document.addEventListener('click', e => {
+            if (!shown || !e.isTrusted) return;
+            shown = false;
+            e.preventDefault();
+            e.stopPropagation();
+        }, true);
+        document.addEventListener('keydown', () => { touched = false; });
+        document.addEventListener('focusin', e => { if (!touched && e.target.matches(':focus-visible')) show(e.target.closest('[title]')); });
         document.addEventListener('focusout', hide);
         document.addEventListener('scroll', hide, true);
     }

@@ -39,21 +39,41 @@
 
         /* Minimal Scrollbar */
         ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
+            width: 10px;
+            height: 10px;
         }
 
-        ::-webkit-scrollbar-track {
+        ::-webkit-scrollbar-track,
+        ::-webkit-scrollbar-corner {
             background: transparent;
         }
 
         ::-webkit-scrollbar-thumb {
-            background: #e0e0e0;
-            border-radius: 4px;
+            border: 3px solid transparent;
+            background: #A9ADB2 padding-box;
         }
 
         ::-webkit-scrollbar-thumb:hover {
-            background: #bdbdbd;
+            background-color: var(--color-accent);
+        }
+
+        @supports not selector(::-webkit-scrollbar) {
+            * {
+                scrollbar-width: thin;
+                scrollbar-color: #A9ADB2 transparent;
+            }
+        }
+
+        /* A finger that scrolls the page over a slider does not move it: view.js moves it for the sideways drags and the taps */
+        @media (pointer: coarse) {
+            input[type="range"] {
+                pointer-events: none !important;
+            }
+
+            :has(> input[type="range"]),
+            :has(> input[type="range"]) > * {
+                touch-action: pan-y;
+            }
         }
 
         body {
@@ -728,6 +748,7 @@
         </main>
     </div>
 
+    <script src="../shared/view.js"></script>
     <script>
         // -- Configuration --
         let state = {
@@ -1735,4 +1756,4 @@
     </script>
 </body>
 
-</html>/html>
+</html>

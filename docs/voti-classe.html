@@ -511,8 +511,40 @@
         ::-webkit-scrollbar-thumb { border: 3px solid transparent; background: #a9adb2 padding-box; }
         ::-webkit-scrollbar-thumb:hover { background-color: var(--col-primary); }
 
+        @supports not selector(::-webkit-scrollbar) {
+            * { scrollbar-width: thin; scrollbar-color: #a9adb2 transparent; }
+        }
+
+        button svg { pointer-events: none; }
+
+        /* A finger that scrolls over the slider does not move it: view.js moves it for the sideways drags and the taps */
+        @media (pointer: coarse) {
+            input[type="range"] { pointer-events: none; height: 2.2rem; }
+            :has(> input[type="range"]), :has(> input[type="range"]) > * { touch-action: pan-y; }
+            button, select { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+            .btn { min-height: 2.2rem; }
+            .btn-icon-danger, .modal-close { width: 2.4rem; height: 2.4rem; }
+            .input-base, input[type="text"], input[type="month"], select { font-size: 16px !important; } /* under 16 pixels an iPhone zooms the page */
+        }
+
         @media (max-width: 700px) {
             body { padding: 12px; }
+            .modal-content { width: calc(100vw - 16px) !important; max-height: calc(100dvh - 16px); padding: 16px 12px; }
+            .modal-content h2, .modal-content h3 { padding-right: 2.5rem; }
+            #combined-radar-popup > div:first-of-type { flex-wrap: wrap; gap: 8px !important; }
+            #combined-radar-popup h3 { width: 100%; }
+            #combined-radar-select { max-width: 100% !important; }
+            .ds-item { flex-wrap: wrap; }
+            .ds-item .input-base { flex: 1 1 100% !important; min-width: 0; }
+            .ds-item .input-base[type="month"] { flex: 1 1 60% !important; }
+            /* The names stay in sight while the marks go by */
+            td.name-cell, thead th:nth-child(2) { position: sticky; left: 0; z-index: 5; background: #fff; box-shadow: inset 0 -1px var(--col-border); }
+            thead th:nth-child(2) { z-index: 11; }
+            .nav-btn { top: auto; bottom: 0; transform: none; padding: 8px 20px; }
+            #radar-popup { padding-bottom: 56px; }
+            #radar-stats { flex-wrap: wrap; gap: 6px !important; }
+            .radar-stat { flex: 1; min-width: 68px; margin-top: 8px; padding: 6px; }
+            .chart-container { height: min(420px, 55dvh); }
             #main-content header div { flex-wrap: wrap; }
             #main-content header div div { padding-left: 0 !important; border-left: 0 !important; }
             #app { overflow-x: auto; }
@@ -606,8 +638,8 @@
             <h3 id="report-title" style="margin-top:0; color:var(--col-text-header);">Report della classe</h3>
             <div id="report-body" role="document">Caricamento report...</div>
             <div id="report-actions" style="margin-top:1rem; display:flex; gap:1rem; justify-content:flex-end;">
-                <button id="copy-report" class="btn btn-ghost">Copia report</button>
-                <button id="print-report" class="btn btn-ghost">Stampa</button>
+                <button id="copy-report" class="btn btn-ghost"><svg class="icon" viewBox="0 0 24 24"><path d="M8 8H20V20H8Z"/><path d="M4 15V4H15"/></svg>Copia report</button>
+                <button id="print-report" class="btn btn-ghost"><svg class="icon" viewBox="0 0 24 24"><path d="M7 8V3H17V8M7 17H3V8H21V17H17"/><path d="M7 14H17V21H7Z"/></svg>Stampa</button>
             </div>
         </div>
     </div>
@@ -618,11 +650,11 @@
                 <h1 style="margin:0; font-size:1.05rem;">Voti di classe</h1>
                 <!-- View Controls Group -->
                 <div style="display:flex; gap:8px; padding-left:16px; border-left:1px solid var(--col-border);">
-                     <button id="open-combined-radar" class="btn btn-ghost" title="Apri Radar Classe">Radar Classe</button>
+                     <button id="open-combined-radar" class="btn btn-ghost" title="Apri Radar Classe"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3L21 9.5L17.5 20H6.5L3 9.5Z"/><path d="M12 8L16 11.5L14 16H9L8 11Z"/></svg>Radar Classe</button>
                      <button id="privacy-toggle" class="btn btn-ghost" title="Nascondi nomi e mischia ordine" onclick="togglePrivacy()">
                         <svg class="icon" viewBox="0 0 24 24"><path d="M2 12Q7 5 12 5T22 12Q17 19 12 19T2 12Z"/><circle cx="12" cy="12" r="3"/></svg> Privacy
                      </button>
-                     <button id="generate-report" class="btn btn-ghost" title="Genera Report">Report</button>
+                     <button id="generate-report" class="btn btn-ghost" title="Genera Report"><svg class="icon" viewBox="0 0 24 24"><path d="M5 3H15L19 7V21H5Z"/><path d="M8 11H16M8 15H16"/></svg>Report</button>
                 </div>
             </div>
 
@@ -632,13 +664,14 @@
                     <span style="font-size:0.75rem; color:var(--col-text-muted); text-transform:uppercase; letter-spacing:0.5px;">Vista:</span>
                     <select id="dataset-selector" class="input-base" style="padding:4px 8px; font-size:0.85rem; max-width: 200px;"></select>
                 </div>
-                <button id="open-dataset-mgr" class="btn btn-primary">Gestione Dati</button>
+                <button id="open-dataset-mgr" class="btn btn-primary"><svg class="icon" viewBox="0 0 24 24"><path d="M4 4H20V20H4Z"/><path d="M4 9.5H20M4 15H20M10 4V20"/></svg>Gestione Dati</button>
                 <!-- Hidden inputs -->
                 <input type="file" id="csv-file-input" accept=".csv" multiple style="display:none">
             </div>
         </header>
         <div id="app"></div>
     </div>
+    <script src="../shared/view.js"></script>
     <script>
         // Utility: check if value is a valid numeric grade (not NaN, null or missing)
         function isNumeric(v) {

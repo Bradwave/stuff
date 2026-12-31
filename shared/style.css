@@ -37,6 +37,7 @@
     --moon: block;
     --sun: none;
     --mono: "Space Mono", ui-monospace, Menlo, Consolas, monospace;
+    --bar: 2.75rem; /* the top strip: what sticks under it needs to know */
     --gap: 0.65rem;
     --inset: 0.85rem;
 }
@@ -223,7 +224,8 @@ button {
     flex: none;
     align-items: center;
     gap: 0.55rem;
-    padding: 0.55rem calc(var(--gap) + 0.4rem) 0.55rem var(--gap);
+    height: var(--bar);
+    padding: 0 calc(var(--gap) + 0.4rem) 0 var(--gap);
     border-bottom: 1px solid var(--border);
 }
 
@@ -781,14 +783,10 @@ input[type="number"]:focus-visible {
 /* Phone: the controls become a panel under the plots */
 @media (max-width: 768px) {
     :root {
+        --bar: 2.85rem;
         --gap: 0.4rem;
         --inset: 0.7rem;
     }
-
-    .topbar {
-        padding-block: 0.25rem;
-    }
-
 
     #toggle-sidebar-btn .ic {
         transform: rotate(-90deg);
@@ -872,6 +870,22 @@ input[type="number"]:focus-visible {
 
 .space {
     flex: 1;
+}
+
+.key > .dots {
+    grid-column: 2 / -1;
+}
+
+/* Four in a row: the word goes under the icon */
+.buttons.four .btn {
+    flex-direction: column;
+    min-height: 2.7rem;
+    font-size: 0.68rem;
+}
+
+.buttons .btn .ic {
+    width: 15px;
+    height: 15px;
 }
 
 .kind b {
@@ -970,59 +984,33 @@ body:not(.sidebar-collapsed) .sims {
     background: var(--dot, var(--accent));
 }
 
-@media (max-width: 768px) {
-    body.sim {
-        height: auto;
-        min-height: 100dvh;
-        overflow: visible;
-    }
-
-    .sim .topbar {
-        position: sticky;
-        top: 0;
-        z-index: 5;
-        background: var(--bg);
-    }
-
-    .sim .app-container {
-        display: block;
-    }
-
+/* On a phone the plots stay on top, always in sight, and the controls are the panel under them (view.css) */
+@media (max-width: 768px), (max-height: 480px) and (max-width: 1000px) and (pointer: coarse) {
     .sims,
     .sims.one,
     .sims.tall,
     body:not(.sidebar-collapsed) .sims {
         display: flex;
+        flex: 1;
         flex-direction: column;
+        min-height: 0;
         padding: var(--gap);
     }
 
-    .sims .plot-body {
-        flex: none;
-        height: 88vw;
-        max-height: 60dvh;
+    .sims .low {
+        flex: 0 0 6rem;
     }
 
-    .sims .low .plot-body {
-        height: 7rem;
-    }
-
-    .sims.tall .low .plot-body {
-        height: 9rem;
-    }
-
-    .sim .sidebar {
-        padding-bottom: 1.5rem;
-        border: 0;
-        overflow: visible;
+    .sims.tall .low {
+        flex: 0 1 9rem;
     }
 
     .sim .plot-container .kind {
+        padding-left: 0.3rem;
         visibility: visible;
     }
-}
 
-/* With a mouse the canvas takes the drag; with a finger on a page that scrolls, only the ones to drag do */
-.plot-body canvas.still {
-    touch-action: auto;
+    .small-plot {
+        height: 5.5rem;
+    }
 }
