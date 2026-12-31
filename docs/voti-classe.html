@@ -540,7 +540,8 @@
         @media (pointer: coarse) {
             input[type="range"] { pointer-events: none; height: 2.2rem; }
             :has(> input[type="range"]), :has(> input[type="range"]) > * { touch-action: pan-y; }
-            button, select { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+            html { -webkit-tap-highlight-color: transparent; }
+            button, select { touch-action: manipulation; }
             .btn { min-height: 2.2rem; }
             .btn-icon-danger, .modal-close { width: 2.4rem; height: 2.4rem; }
             .input-base, input[type="text"], input[type="month"], select { font-size: 16px !important; } /* under 16 pixels an iPhone zooms the page */
