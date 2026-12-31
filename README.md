@@ -14,4 +14,4 @@ In `docs/`:
 - **Simulations.** `lattice.js` runs both lattice models, and `lattice-map.js` measures their phase diagram in the background; `particles.js` is the Lennard-Jones fluid; `water.js` is molecular dynamics in 2 or 3 dimensions; `tube.js` is sound in a tube.
 - **Questions.** `domande.js` draws them; each `domande-*.html` holds only its questions. They will move to matephis.
 - **Tests.** `test-fisica.js` with the questions in `test-fisica-*.html`.
-- **Tools.** Dice, symbols, class marks. The marks stay on the device.
+- **Tools.** Dice, symbols, class marks. The marks stay on the device; until there are some, `voti-classe.html` shows an invented class (`loadDemo()`), which is never saved and goes away with the first real CSV.
