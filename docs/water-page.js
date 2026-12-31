@@ -23,10 +23,12 @@ const well = sheet($('well'), ({ ctx, w, h }) => {
     text(ctx, 'distance O–O', w, Y(0) - 9, { align: 'right' });
 });
 
+let side = SIDE; // where the walls are going: they move, they do not jump, or they would fling the molecules
+
 const go = {
     T: slider('T', v => { world.T = v; }),
-    box: slider('box', v => { world.box = SIDE * v; }),
-    n: slider('n', v => arrange(v)),
+    box: slider('box', v => { side = SIDE * v; }),
+    n: slider('n', v => { world.box = side; arrange(v); }),
     gravity: slider('gravity', v => { world.gravity = v; }),
     depth: slider('depth', v => { world.depth = v; well.draw(); }),
     size: slider('size', v => { world.size = v; well.draw(); }),
@@ -34,7 +36,8 @@ const go = {
 };
 shortcuts(go);
 
-const restart = () => { arrange(); bondsLine.clear(); };
+const restart = () => { world.box = side; arrange(); bondsLine.clear(); };
+restart();
 $('again').addEventListener('click', restart);
 $('wrap').addEventListener('change', e => {
     world.wrap = e.target.checked;
@@ -47,6 +50,7 @@ $('reset').addEventListener('click', () => {
 });
 
 run(() => {
+    world.box = Math.abs(side - world.box) < 0.5 ? side : world.box + (side - world.box) * 0.05;
     // With many molecules fewer steps: better slow than jerky
     const late = performance.now() + 12;
     for (let n = 0; n < STEPS && performance.now() < late; n++) move();

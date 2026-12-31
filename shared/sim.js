@@ -32,7 +32,7 @@ function slider(id, change) {
 function sheet(canvas, draw) {
     const s = { canvas, ctx: canvas.getContext('2d'), w: 0, h: 0 };
     const fit = () => {
-        const w = canvas.clientWidth, h = canvas.clientHeight, dpr = devicePixelRatio || 1;
+        const w = canvas.clientWidth, h = canvas.clientHeight, dpr = Math.min(2, devicePixelRatio || 1); // more is not seen, and slow
         if (!w || !h) return;
         s.w = w;
         s.h = h;
@@ -156,11 +156,16 @@ function strip(canvas, { min = 0, max = 1, colours, length = 600 }) {
 // The clock: step() at every frame, until the button #pause (or the space bar) stops it
 function run(step) {
     const button = $('pause');
-    let on = true;
-    const frame = () => {
+    let on = true, last = 0, due = 0;
+    // 60 steps a second at most: on a faster screen everything would run faster
+    const frame = now => {
         if (!on) return;
-        step();
         requestAnimationFrame(frame);
+        due += Math.min(100, now - last) * 60 / 1000;
+        last = now;
+        if (due < 0.9) return;
+        due = Math.max(0, Math.min(1, due - 1));
+        step();
     };
     const toggle = () => {
         on = !on;

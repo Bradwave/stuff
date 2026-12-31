@@ -8,9 +8,11 @@
     <meta name="description" content="Molecular dynamics of water in two dimensions, with its hydrogen bonds.">
     <link rel="icon" href="../assets/favicon.svg">
     <link rel="stylesheet" href="../shared/style.css">
+    <link rel="stylesheet" href="../shared/view.css">
+    <script src="../shared/view.js"></script>
 </head>
 
-<body class="sim">
+<body class="sim" data-full>
     <script src="../shared/ui.js" data-title="Water" data-controls></script>
 
     <div class="app-container">
@@ -22,9 +24,9 @@
                     <input type="range" id="box" data-name="box" data-icon="box" title="Side of the box: a smaller one means more pressure" min="0.4" max="2" step="0.02" value="1">
                     <input type="range" id="n" data-name="H₂O" data-icon="molecule" title="Molecules" min="4" max="250" step="1" value="100">
                     <div class="buttons three">
-                        <button type="button" class="btn" data-go="T=20 box=0.8">ice</button>
-                        <button type="button" class="btn" data-go="T=150 box=1">water</button>
-                        <button type="button" class="btn" data-go="T=600 box=2">vapour</button>
+                        <button type="button" class="btn" data-go="T=20 box=0.8"><svg class="ic"><use href="#i-ice"></use></svg>ice</button>
+                        <button type="button" class="btn" data-go="T=150 box=1"><svg class="ic"><use href="#i-drop"></use></svg>water</button>
+                        <button type="button" class="btn" data-go="T=600 box=2"><svg class="ic"><use href="#i-gas"></use></svg>vapour</button>
                     </div>
                 </div>
             </section>
@@ -36,6 +38,7 @@
                         <label title="What goes out of a side comes in from the opposite one"><svg class="ic"><use href="#i-wrap"></use></svg>no walls<input type="checkbox" id="wrap"></label>
                         <label title="Show the hydrogen bonds"><svg class="ic"><use href="#i-bond"></use></svg>H bonds<input type="checkbox" id="show" checked></label>
                     </div>
+                    <div class="buttons"><button type="button" class="btn" id="reset" title="Put every value back as it was"><svg class="ic"><use href="#i-again"></use></svg>back to the start</button></div>
                 </div>
             </section>
             <section class="box">
@@ -47,20 +50,19 @@
                     <div class="small-plot"><canvas id="well" role="img" aria-label="Energy of two oxygens against their distance"></canvas></div>
                 </div>
             </section>
-            <section class="box">
+            <section class="box" data-about>
                 <div class="box-head"><h2>About</h2></div>
                 <div class="box-body">
                     <div class="about">
                         <p>Real molecular dynamics on a small scale: at each step every atom feels the forces of the others, and moves. The oxygen is a little negative and the hydrogens a little positive, so molecules turn towards each other and join with hydrogen bonds.</p>
                         <p>Cool it slowly, and see how long the bonds last. Temperature and energy have their own units, not those of real water.</p>
-                        <p><button type="button" class="btn" id="reset">Back to the start</button></p>
                     </div>
                 </div>
             </section>
         </aside>
 
         <main class="sims one">
-            <section class="box plot-container">
+            <section class="box plot-container" data-full="again pause T box">
                 <div class="box-head"><h2>Water</h2><span class="kind">time <b id="time"></b></span><button type="button" id="again" class="icon-btn" title="Start again" aria-label="Start again"><svg class="ic"><use href="#i-again"></use></svg></button><button type="button" id="pause" class="icon-btn" title="Pause" aria-label="Pause"><svg class="ic"><use href="#i-pause"></use></svg></button></div>
                 <div class="plot-body"><canvas id="water" class="still" role="img" aria-label="Molecules of water in a box"></canvas></div>
             </section>

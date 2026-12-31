@@ -3,6 +3,7 @@
 const N = 400, CUT2 = 2.5 ** 2, NEAR2 = 1.4 ** 2;
 const SHIFT = 4 * (CUT2 ** -6 - CUT2 ** -3); // so that the energy is 0 at the cut
 const xs = new Float64Array(N), ys = new Float64Array(N);
+const near = new Uint8Array(N); // how many neighbours each one has
 let T = 0.45, rho = 0.3, side = Math.sqrt(N / rho), energy = 0, reach = 0.5;
 
 const energyAt = r2 => { const s6 = 1 / (r2 * r2 * r2); return 4 * (s6 * s6 - s6) - SHIFT; };
@@ -34,7 +35,11 @@ function arrange() {
     total();
 }
 
+// Squeezed particles overlap, with energies so high that a sum of changes loses its digits: now and then it is redone
+let since = 0;
+
 function sweep() {
+    if (++since % 100 === 0) total();
     let accepted = 0;
     for (let n = 0; n < N; n++) {
         const i = Math.random() * N | 0, x = xs[i], y = ys[i];
@@ -80,9 +85,7 @@ const gas = sheet($('gas'), ({ ctx, w, h }) => {
     ctx.rect(0, 0, size, size);
     ctx.clip();
     for (let i = 0; i < N; i++) {
-        let near = -1; // itself
-        for (let j = 0; j < N; j++) if (apart(xs[i] - xs[j], ys[i] - ys[j]) <= NEAR2) near++;
-        ctx.fillStyle = near >= 6 ? C.second : near >= 3 ? C.accent : C.muted;
+        ctx.fillStyle = near[i] >= 6 ? C.second : near[i] >= 3 ? C.accent : C.muted;
         // At the edges also the images from the other side, so nothing is cut
         for (const x of [xs[i], xs[i] < 1 ? xs[i] + side : xs[i] > side - 1 ? xs[i] - side : null]) {
             for (const y of [ys[i], ys[i] < 1 ? ys[i] + side : ys[i] > side - 1 ? ys[i] - side : null]) {
@@ -145,8 +148,10 @@ const often = new Float64Array(BINS);
 
 function measure() {
     const now = new Float64Array(BINS);
+    near.fill(0);
     for (let i = 0; i < N; i++) for (let j = 0; j < i; j++) {
         const r2 = apart(xs[i] - xs[j], ys[i] - ys[j]);
+        if (r2 <= NEAR2) { near[i]++; near[j]++; }
         if (r2 < FAR * FAR) now[Math.sqrt(r2) / FAR * BINS | 0]++;
     }
     for (let k = 0; k < BINS; k++) {
@@ -182,7 +187,9 @@ shortcuts(go);
 $('again').addEventListener('click', arrange);
 
 run(() => {
-    for (let n = 0; n < 3; n++) sweep();
+    // Three moves for each particle, or as many as a slow device can do without jerks
+    const late = performance.now() + 10;
+    for (let n = 0; n < 3 && (!n || performance.now() < late); n++) sweep();
     measure();
     gas.draw();
     radial.draw();
