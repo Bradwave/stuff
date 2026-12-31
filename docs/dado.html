@@ -9,6 +9,8 @@
     <link rel="icon" href="../assets/favicon.svg">
     <link rel="stylesheet" href="../shared/style.css">
     <link rel="stylesheet" href="../shared/page.css">
+    <link rel="stylesheet" href="../shared/view.css">
+    <script src="../shared/view.js"></script>
     <style>
         .thrown {
             display: flex;
@@ -50,7 +52,7 @@
             <label class="field" title="Ogni numero esce una volta sola: per estrarre da un elenco"><input type="checkbox" id="once">senza ripetizioni</label>
         </div>
 
-        <button type="button" class="thrown" id="throw" style="width: 100%" title="Barra spaziatrice">
+        <button type="button" class="thrown" id="throw" style="width: 100%" title="Barra spaziatrice" data-key>
             <strong id="result">?</strong>
             <p id="says">Premete per lanciare</p>
         </button>
@@ -58,7 +60,7 @@
         <div class="section-head">
             <h2>Frequenze</h2>
             <span class="field" id="total"></span>
-            <button type="button" class="btn" id="many">10 000 lanci</button>
+            <button type="button" class="btn" id="many"><svg class="ic"><use href="#i-speed"></use></svg>10 000 lanci</button>
             <button type="button" class="icon-btn" id="clear" title="Azzera" aria-label="Azzera"><svg class="ic"><use href="#i-bin"></use></svg></button>
         </div>
         <div class="bars" id="bars"></div>

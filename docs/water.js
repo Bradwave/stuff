@@ -32,6 +32,12 @@ function arrange(n = world.n) {
             at[o + 2 * D] = middle[d] + OH * (Math.cos(a) * u[d] + Math.sin(a) * v[d]);
         }
     }
+    // No motion of the whole: with no walls to stop it, all the water would sail away together
+    for (let d = 0; d < D; d++) {
+        let sum = 0;
+        for (let a = 0; a < 3 * n; a++) sum += MASS[a % 3] * speed[a * D + d];
+        for (let a = 0; a < 3 * n; a++) speed[a * D + d] -= sum / (18 * n);
+    }
     feel();
 }
 
@@ -49,7 +55,7 @@ function axes() {
 function feel() {
     const { n, box, wrap, size, depth, charge } = world, gravity = wrap ? 0 : world.gravity;
     const near = v => wrap ? v - box * Math.round(v / box) : v; // from the closest image
-    const reach = (CUT + 2 * HH) ** 2, z = D === 3;
+    const z = D === 3;
     let potential = 0;
     bonds = [];
     force.fill(0);
@@ -73,12 +79,12 @@ function feel() {
         spring(o + D, o + 2 * D, HH);
         for (let k = 0; k < m; k++) {
             const p = 3 * k * D, ox = near(at[o] - at[p]), oy = near(at[o + 1] - at[p + 1]), oz = z ? near(at[o + 2] - at[p + 2]) : 0;
-            if (ox * ox + oy * oy + oz * oz > reach) continue;
+            // Molecules are in or out as a whole: half of one would have a charge, and pull like nothing real
+            if (ox * ox + oy * oy + oz * oz > CUT * CUT) continue;
             for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) {
                 const a = o + i * D, b = p + j * D;
                 const dx = near(at[a] - at[b]), dy = near(at[a + 1] - at[b + 1]), dz = z ? near(at[a + 2] - at[b + 2]) : 0;
                 const r2 = Math.max(0.001, dx * dx + dy * dy + dz * dz);
-                if (r2 > CUT * CUT) continue;
                 const both = !i && !j, s2 = (both ? size * size : TOUCH.size ** 2) / r2, s6 = s2 * s2 * s2, e = both ? depth : TOUCH.depth;
                 const coulomb = CHARGE[i] * CHARGE[j] * charge * charge / Math.sqrt(r2);
                 potential += 4 * e * (s6 * s6 - (both ? s6 : 0)) + coulomb;

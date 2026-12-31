@@ -8,9 +8,11 @@
     <meta name="description" content="Solid, liquid and gas on a lattice, with their phase diagram measured live.">
     <link rel="icon" href="../assets/favicon.svg">
     <link rel="stylesheet" href="../shared/style.css">
+    <link rel="stylesheet" href="../shared/view.css">
+    <script src="../shared/view.js"></script>
 </head>
 
-<body class="sim">
+<body class="sim" data-full>
     <script src="../shared/ui.js" data-title="Lattice with a solid" data-controls></script>
 
     <div class="app-container">
@@ -21,10 +23,10 @@
                     <input type="range" id="T" data-name="T" data-icon="heat" title="Temperature" min="0.01" max="8" step="0.01" value="2.5">
                     <input type="range" id="mu" data-name="μ" data-icon="mu" title="Chemical potential: how much a new particle is worth" min="-8" max="8" step="0.05" value="0">
                     <div class="buttons four">
-                        <button type="button" class="btn" data-go="T=1.5 mu=0">solid</button>
-                        <button type="button" class="btn" data-go="T=1.5 mu=5">liquid</button>
-                        <button type="button" class="btn" data-go="T=1.5 mu=-5">gas</button>
-                        <button type="button" class="btn" data-go="T=3.7 mu=0">melting</button>
+                        <button type="button" class="btn" data-go="T=1.5 mu=0"><svg class="ic"><use href="#i-solid"></use></svg>solid</button>
+                        <button type="button" class="btn" data-go="T=1.5 mu=5"><svg class="ic"><use href="#i-drop"></use></svg>liquid</button>
+                        <button type="button" class="btn" data-go="T=1.5 mu=-5"><svg class="ic"><use href="#i-gas"></use></svg>gas</button>
+                        <button type="button" class="btn" data-go="T=3.7 mu=0"><svg class="ic"><use href="#i-heat"></use></svg>melting</button>
                     </div>
                 </div>
             </section>
@@ -42,7 +44,7 @@
                     <input type="range" id="speed" data-name="speed" data-icon="speed" title="Moves for each cell at every frame" min="1" max="10" step="1" value="1">
                 </div>
             </section>
-            <section class="box">
+            <section class="box" data-about>
                 <div class="box-head"><h2>About</h2></div>
                 <div class="box-body">
                     <div class="about">
@@ -55,11 +57,11 @@
         </aside>
 
         <main class="sims">
-            <section class="box plot-container">
+            <section class="box plot-container" data-full="again pause T mu">
                 <div class="box-head"><h2>Lattice</h2><span class="kind">density <b id="rho"></b> order <b id="order"></b></span><button type="button" id="again" class="icon-btn" title="Start again" aria-label="Start again"><svg class="ic"><use href="#i-again"></use></svg></button><button type="button" id="pause" class="icon-btn" title="Pause" aria-label="Pause"><svg class="ic"><use href="#i-pause"></use></svg></button></div>
                 <div class="plot-body"><canvas id="gas" class="still" role="img" aria-label="Lattice"></canvas></div>
             </section>
-            <section class="box plot-container">
+            <section class="box plot-container" data-tab>
                 <div class="box-head"><h2>Phases</h2><span class="kind">drag the point</span></div>
                 <div class="plot-body"><canvas id="map" role="img" aria-label="Phases"></canvas></div>
             </section>

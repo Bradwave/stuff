@@ -9,16 +9,18 @@
     <link rel="icon" href="../assets/favicon.svg">
     <link rel="stylesheet" href="../shared/style.css">
     <link rel="stylesheet" href="../shared/page.css">
+    <link rel="stylesheet" href="../shared/view.css">
+    <script src="../shared/view.js"></script>
     <style>
         .tools {
             position: sticky;
-            top: 2.7rem;
+            top: calc(var(--bar) - 1px); /* on the line of the top strip: nothing shows between the two */
             z-index: 4;
             display: grid;
             grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
             gap: 0.65rem;
-            margin: -0.6rem 0 0;
-            padding: 0.6rem 0;
+            margin: -0.6rem -1px 0;
+            padding: 0.6rem 1px;
             background: var(--bg);
         }
 
@@ -81,7 +83,6 @@
             .tools {
                 grid-template-columns: 1fr;
                 gap: 0.4rem;
-                top: 2.9rem;
             }
         }
     </style>

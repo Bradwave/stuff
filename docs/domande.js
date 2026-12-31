@@ -11,12 +11,12 @@ let counts = recall(KEY, {});
 
 document.currentScript.insertAdjacentHTML('beforebegin', `<main>
     <div class="actions">
-        <button type="button" class="btn main" id="draw" title="Barra spaziatrice">Estrai due domande</button>
+        <button type="button" class="btn main" id="draw" title="Barra spaziatrice" data-key>${icon('die')}Estrai due domande</button>
     </div>
     <div class="drawn" id="drawn" aria-live="polite"></div>
     <div class="section-head">
         <h2>Quante volte sono uscite</h2>
-        <button type="button" class="btn" id="many">10 000 estrazioni</button>
+        <button type="button" class="btn" id="many">${icon('speed')}10 000 estrazioni</button>
         <button type="button" class="icon-btn" id="clear" title="Azzera" aria-label="Azzera">${icon('bin')}</button>
     </div>
     <div class="bars asked" id="asked"></div>
