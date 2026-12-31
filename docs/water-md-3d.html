@@ -12,7 +12,7 @@
     <script src="../shared/view.js"></script>
 </head>
 
-<body class="sim" data-full>
+<body class="sim" data-large>
     <script src="../shared/ui.js" data-title="Water in 3D" data-controls></script>
 
     <div class="app-container">
@@ -63,11 +63,11 @@
         </aside>
 
         <main class="sims one">
-            <section class="box plot-container" data-full="again pause T box">
+            <section class="box plot-container" data-large="again pause T box">
                 <div class="box-head"><h2>Water</h2><span class="kind">time <b id="time"></b></span><button type="button" id="again" class="icon-btn" title="Start again" aria-label="Start again"><svg class="ic"><use href="#i-again"></use></svg></button><button type="button" id="pause" class="icon-btn" title="Pause" aria-label="Pause"><svg class="ic"><use href="#i-pause"></use></svg></button></div>
                 <div class="plot-body"><canvas id="water" class="turn" role="img" aria-label="Molecules of water in a box"></canvas></div>
             </section>
-            <section class="box plot-container low">
+            <section class="box plot-container low" data-large="again pause T box">
                 <div class="box-head"><h2>Hydrogen bonds</h2><span class="kind">for each molecule <b id="each"></b></span></div>
                 <div class="plot-body"><canvas id="bonds" class="still" role="img" aria-label="Hydrogen bonds over time"></canvas></div>
             </section>

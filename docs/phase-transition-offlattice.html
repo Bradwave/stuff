@@ -12,7 +12,7 @@
     <script src="../shared/view.js"></script>
 </head>
 
-<body class="sim" data-full>
+<body class="sim" data-large>
     <script src="../shared/ui.js" data-title="Lennard-Jones particles" data-controls></script>
 
     <div class="app-container">
@@ -43,15 +43,15 @@
         </aside>
 
         <main class="sims">
-            <section class="box plot-container" data-full="again pause T rho">
+            <section class="box plot-container" data-large="again pause T rho">
                 <div class="box-head"><h2>Particles</h2><span class="kind">energy <b id="energy"></b></span><button type="button" id="again" class="icon-btn" title="Start again" aria-label="Start again"><svg class="ic"><use href="#i-again"></use></svg></button><button type="button" id="pause" class="icon-btn" title="Pause" aria-label="Pause"><svg class="ic"><use href="#i-pause"></use></svg></button></div>
                 <div class="plot-body"><canvas id="gas" class="still" role="img" aria-label="Particles"></canvas></div>
             </section>
-            <section class="box plot-container" data-tab>
+            <section class="box plot-container" data-tab data-large="pause">
                 <div class="box-head"><h2>Phases</h2><span class="kind">drag the point</span></div>
                 <div class="plot-body"><canvas id="map" role="img" aria-label="Phases"></canvas></div>
             </section>
-            <section class="box plot-container low">
+            <section class="box plot-container low" data-large="again pause T rho">
                 <div class="box-head"><h2>How far the others are</h2><span class="kind"><span class="space">g(r)</span></span></div>
                 <div class="plot-body"><canvas id="radial" class="still" role="img" aria-label="How far the others are"></canvas></div>
             </section>
