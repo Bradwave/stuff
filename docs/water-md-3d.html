@@ -38,6 +38,7 @@
                         <label title="What goes out of a side comes in from the opposite one"><svg class="ic"><use href="#i-wrap"></use></svg>no walls<input type="checkbox" id="wrap"></label>
                         <label title="Show the hydrogen bonds"><svg class="ic"><use href="#i-bond"></use></svg>H bonds<input type="checkbox" id="show" checked></label>
                     </div>
+                    <div class="buttons"><button type="button" class="btn" id="reset" title="Put every value back as it was"><svg class="ic"><use href="#i-again"></use></svg>back to the start</button></div>
                 </div>
             </section>
             <section class="box">
@@ -49,14 +50,13 @@
                     <div class="small-plot"><canvas id="well" role="img" aria-label="Energy of two oxygens against their distance"></canvas></div>
                 </div>
             </section>
-            <section class="box">
+            <section class="box" data-about>
                 <div class="box-head"><h2>About</h2></div>
                 <div class="box-body">
                     <div class="about">
                         <p>Real molecular dynamics on a small scale: at each step every atom feels the forces of the others, and moves. The oxygen is a little negative and the hydrogens a little positive, so molecules turn towards each other and join with hydrogen bonds.</p>
                         <p>Cool it slowly, and see how long the bonds last. Temperature and energy have their own units, not those of real water.</p>
                         <p>Drag to turn the box, scroll or pinch to come closer.</p>
-                        <p><button type="button" class="btn" id="reset">Back to the start</button></p>
                     </div>
                 </div>
             </section>

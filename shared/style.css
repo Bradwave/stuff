@@ -455,8 +455,13 @@ body:not(.sidebar-collapsed) .plots-wrapper {
     gap: 0.35rem;
 }
 
-.row + .buttons {
+.row + .buttons,
+.toggles + .buttons {
     margin-top: 0.4rem;
+}
+
+.buttons:has(> :only-child) {
+    grid-template-columns: 1fr;
 }
 
 .buttons.three {
