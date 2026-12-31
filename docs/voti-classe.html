@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <!-- Inline favicon (data URL) to avoid creating new files; rounded corners -->
     <link rel="icon" href="../assets/favicon.svg">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" integrity="sha384-e6nUZLBkQ86NJ6TVVKAeSaK8jWa3NhkYWZFomE39AvDbQWeie9PlQqM3pmYW5d1g" crossorigin="anonymous"></script>
     <style>
         /* --- Fonts --- */
         @font-face {
@@ -759,7 +759,7 @@
 
         // Utility: parse CSV with comma/period decimals, missing values as NaN
         function parseCSVToObject(csv) {
-            const lines = csv.trim().split(/\r?\n/);
+            const lines = csv.replace(/[<>&"]/g, ' ').trim().split(/\r?\n/); // names go into the page: no HTML in them
             const headers = lines[0].split(',');
             return lines.slice(1).map(line => {
                 // Split respecting quoted commas
@@ -1193,7 +1193,7 @@
             const dataset = getActiveDataset();
             document.getElementById('demo-alert').hidden = !dataset?.demo;
             if (!dataset) {
-                document.getElementById('app').innerHTML = '<div style="text-align:center;color:var(--col-text-muted);margin-top:40px">Nessun voto caricato. Aprite un file CSV: codice, nome, poi una colonna per materia.<br>I voti restano su questo dispositivo.<br><br><button class="btn btn-ghost" onclick="loadDemo()">Provate con dati finti</button></div>';
+                document.getElementById('app').innerHTML = '<div style="text-align:center;color:var(--col-text-muted);margin-top:40px">Nessun voto caricato. Apri un file CSV: codice, nome, poi una colonna per materia.<br>I voti restano su questo dispositivo.<br><br><button class="btn btn-ghost" onclick="loadDemo()">Prova con dati finti</button></div>';
                 return;
             }
             renderTable(dataset);

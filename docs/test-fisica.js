@@ -59,7 +59,7 @@ function question() {
         ${q.type === 'multiple' ? `<div class="options">${state.shuffledOptionsMap[q.id].map((option, n) => {
             const mine = userAnswers[q.id] === option, mark = !review ? '' : option === q.correct ? 'right' : mine ? 'wrong' : '';
             return `<button type="button" class="option ${mark}" data-option="${n}" aria-pressed="${mine}"${review ? ' disabled' : ''}><b>${'ABCDEFGH'[n]}</b><span>${option}</span><small>${mark === 'right' ? mine ? 'giusta' : 'era questa' : mark ? 'la vostra' : ''}</small></button>`;
-        }).join('')}</div>` : `<input type="text" class="blank" placeholder="La vostra risposta" aria-label="La vostra risposta" autocomplete="off"${review ? ' disabled' : ''}>
+        }).join('')}</div>` : `<input type="text" class="blank" placeholder="La tua risposta" aria-label="La tua risposta" autocomplete="off"${review ? ' disabled' : ''}>
         ${review ? `<p class="verdict ${right ? 'right' : 'wrong'}">${right ? 'Giusta' : `Risposta corretta: <b>${q.correct}</b>`}</p>` : ''}`}
         <div class="actions">
             <button type="button" class="btn" data-go="${i - 1}"${i ? '' : ' disabled'} title="Precedente" aria-label="Precedente">${icon('prev')}</button>
